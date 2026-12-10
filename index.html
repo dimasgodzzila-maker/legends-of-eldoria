@@ -1,203 +1,187 @@
 <!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#18243a"><title>LEGENDS OF ELDORIA</title>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<title>LEGENDS OF ELDORIA</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111827;color:#f4f0e7;font:16px system-ui}main{max-width:850px;margin:auto;padding:16px}h1{color:#f2c66d;letter-spacing:2px;font-size:clamp(23px,5vw,36px)}.muted{color:#aab4c5;font-size:13px}.panel{background:#202a3b;border:1px solid #45536a;border-radius:15px;padding:14px;margin:13px 0}.scene{height:270px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#efa979 0 40%,#64745c 41% 55%,#334c3b 56%)}.sun{position:absolute;right:12%;top:28px;width:65px;height:65px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 35px #ffe5a7}.mount{position:absolute;bottom:90px;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:150px solid #59675e}.m1{left:-70px}.m2{right:-80px;border-bottom-color:#485e54}.ruin{position:absolute;bottom:83px;left:42%;height:115px;width:135px;border:12px solid #77776d;border-bottom:0}.ground{position:absolute;bottom:0;height:85px;width:100%;background:linear-gradient(#536448,#293d32)}.path{position:absolute;bottom:0;left:27%;width:46%;height:80px;background:#a88b64;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.actor{position:absolute;bottom:54px;font-size:62px;filter:drop-shadow(0 6px 3px #1118);transform-origin:bottom center}.hero{left:18%}.foe{right:18%}
-
-.actor{position:absolute;bottom:42px;width:92px;height:118px;filter:drop-shadow(0 6px 3px #1119);transform-origin:50% 90%;font-size:initial}
-.hero{left:15%}.foe{right:15%}
-.actor svg{width:100%;height:100%;overflow:visible;image-rendering:pixelated}
-.actor.strike{animation:strike .55s cubic-bezier(.2,.8,.2,1)}
-.actor.hurt{animation:hurt .48s ease-in-out}
-.actor.cast{animation:cast .7s ease-in-out}
-@keyframes strike{0%{transform:translateX(0) rotate(0)}32%{transform:translateX(62px) translateY(-13px) rotate(-8deg)}58%{transform:translateX(48px) translateY(-5px) rotate(5deg)}100%{transform:translateX(0) rotate(0)}}
-@keyframes hurt{0%,100%{transform:translateX(0);filter:drop-shadow(0 6px 3px #1119)}20%{transform:translateX(-15px) rotate(-12deg);filter:drop-shadow(0 0 13px #ff5d5d)}50%{transform:translateX(10px) rotate(8deg)}}
-@keyframes cast{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-17px) scale(1.1);filter:drop-shadow(0 0 18px #62baff)}}
-.actor.idle svg{animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.scene .slash{position:absolute;z-index:5;left:49%;top:42%;width:105px;height:70px;pointer-events:none;opacity:0}
-.scene.slashing .slash{animation:slash .42s ease-out}
-@keyframes slash{0%{opacity:0;transform:translate(-25px,15px) scale(.3) rotate(-30deg)}35%{opacity:1;transform:translate(0,0) scale(1.15) rotate(8deg)}100%{opacity:0;transform:translate(30px,-10px) scale(1.4) rotate(25deg)}}
-@media(max-width:500px){.actor{width:76px;height:100px;bottom:40px}.hero{left:12%}.foe{right:12%}}
-<!doctype html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#18243a"><title>LEGENDS OF ELDORIA</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#111827;color:#f4f0e7;font:16px system-ui}main{max-width:850px;margin:auto;padding:16px}h1{color:#f2c66d;letter-spacing:2px;font-size:clamp(23px,5vw,36px)}.muted{color:#aab4c5;font-size:13px}.panel{background:#202a3b;border:1px solid #45536a;border-radius:15px;padding:14px;margin:13px 0}.scene{height:270px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(#efa979 0 40%,#64745c 41% 55%,#334c3b 56%)}.sun{position:absolute;right:12%;top:28px;width:65px;height:65px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 35px #ffe5a7}.mount{position:absolute;bottom:90px;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:150px solid #59675e}.m1{left:-70px}.m2{right:-80px;border-bottom-color:#485e54}.ruin{position:absolute;bottom:83px;left:42%;height:115px;width:135px;border:12px solid #77776d;border-bottom:0}.ground{position:absolute;bottom:0;height:85px;width:100%;background:linear-gradient(#536448,#293d32)}.path{position:absolute;bottom:0;left:27%;width:46%;height:80px;background:#a88b64;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}.actor{position:absolute;bottom:54px;font-size:62px;filter:drop-shadow(0 6px 3px #1118);transform-origin:bottom center}.hero{left:18%}.foe{right:18%}
-.actor.strike{animation:strike .38s ease-in-out}.actor.hurt{animation:hurt .42s ease-in-out}.actor.cast{animation:cast .65s ease-in-out}
-@keyframes strike{0%{transform:translateX(0) scale(1)}45%{transform:translateX(48px) translateY(-12px) scale(1.12)}100%{transform:translateX(0) scale(1)}}
-@keyframes hurt{0%,100%{transform:translateX(0);filter:drop-shadow(0 6px 3px #1118)}25%{transform:translateX(-12px) rotate(-9deg);filter:drop-shadow(0 0 12px #ff6868)}55%{transform:translateX(9px) rotate(7deg)}}
-@keyframes cast{0%,100%{transform:scale(1)}40%{transform:translateY(-18px) scale(1.18);filter:drop-shadow(0 0 16px #8acbff)}}
-.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 55%,#ffffff00 35%,#10152255 100%)}
-.scene.magic:before{content:"✦  ✧  ✦";position:absolute;z-index:4;left:43%;top:42%;font-size:30px;color:#a8ddff;text-shadow:0 0 18px #62b9ff;animation:magic .65s ease-out forwards}
-@keyframes magic{0%{opacity:0;transform:scale(.4) translateY(25px)}35%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(1.8) translateY(-25px)}}.bar{height:9px;background:#465164;border-radius:8px;overflow:hidden;margin:5px 0 10px}.fill{height:100%;background:#73d5a0;width:100%}.blue{background:#70a9ed}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.heroBtn,button{border:0;border-radius:10px;padding:11px;background:#394963;color:white;font-weight:700}.heroBtn{padding:8px 4px}.heroBtn span{display:block;font-size:25px}.active{outline:2px solid #f2c66d;background:#34334a}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.primary{background:#b47a37;color:#191a20}.log{min-height:48px;line-height:1.5;font-size:14px;color:#d5ddec}button:disabled{opacity:.4}@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}.scene{height:230px}.actor{font-size:52px}}
-
-/* UPDATE 0.8 · HERO & ENEMY MODELS — battle motion */
-.actor.idle svg{animation:idleBob 2s ease-in-out infinite}
-@keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.actor.strike{animation:heroDash .62s cubic-bezier(.2,.8,.2,1)}
-@keyframes heroDash{0%{transform:translateX(0) scale(1)}25%{transform:translateX(22px) translateY(-7px) scale(1.04)}48%{transform:translateX(68px) translateY(-2px) rotate(-7deg) scale(1.08)}72%{transform:translateX(45px) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}
-.actor.foe.defeat{animation:goblinFall .8s ease-in forwards}
-@keyframes goblinFall{0%{transform:rotate(0) translateY(0);opacity:1}35%{transform:rotate(22deg) translateY(3px)}100%{transform:rotate(82deg) translateY(28px);opacity:0;filter:grayscale(1)}}
-.projectile{position:absolute;z-index:6;left:34%;bottom:110px;width:80px;height:4px;background:linear-gradient(90deg,#f8d88a,#fff);box-shadow:0 0 9px #ffe8a0;transform:rotate(-8deg);opacity:0;pointer-events:none}
-.projectile:after{content:"";position:absolute;right:-9px;top:-5px;border-left:12px solid #f4d58b;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.scene.arrow-shot .projectile{animation:arrowFly .48s ease-in forwards}
-@keyframes arrowFly{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}15%{opacity:1}100%{opacity:1;transform:translate(190px,-8px) rotate(-8deg)}}
-.scene.magic-shot:before{content:"✦";position:absolute;z-index:7;left:45%;top:42%;font-size:42px;color:#8bdcff;text-shadow:0 0 22px #45baff;animation:orbFly .65s ease-out forwards}
-@keyframes orbFly{0%{opacity:0;transform:translate(0,20px) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(150px,-10px) scale(1.5)}}
-
-/* UPDATE 0.5 — impact, healing and critical feedback */
-.scene.impact:after{content:"";position:absolute;z-index:8;inset:0;background:radial-gradient(circle at 67% 54%,#fff7c9aa,transparent 34%);animation:impactFlash .28s ease-out forwards;pointer-events:none}
-@keyframes impactFlash{0%{opacity:1}100%{opacity:0}}
-.scene.critical:before{content:"КРИТИЧНИЙ УДАР!";position:absolute;z-index:9;left:38%;top:22%;font-size:clamp(12px,3vw,20px);font-weight:1000;letter-spacing:1px;color:#ffe08a;text-shadow:0 2px 0 #783b20,0 0 12px #ff6a26;animation:critText .8s ease-out forwards;pointer-events:none}
-@keyframes critText{0%{opacity:0;transform:scale(.4) translateY(18px)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1) translateY(-28px)}}
-.scene.healing:before{content:"✚  ✦  ✚";position:absolute;z-index:9;left:40%;top:30%;font-size:34px;color:#9cffb4;text-shadow:0 0 18px #4cff84;animation:healFx .9s ease-out forwards;pointer-events:none}
-@keyframes healFx{0%{opacity:0;transform:translateY(25px) scale(.4)}30%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-35px) scale(1.4)}}
-.actor.heal{animation:healPose .8s ease-in-out}
-@keyframes healPose{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px) scale(1.1);filter:drop-shadow(0 0 18px #80ffae)}}
-.actor.foe.idle svg{animation:goblinBreath 1.8s ease-in-out infinite}
-@keyframes goblinBreath{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(1deg)}}
-.actor.hero.idle svg{animation:heroBreath 2.3s ease-in-out infinite}
-@keyframes heroBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-.actor.critical-hit{animation:criticalShake .5s ease-out}
-@keyframes criticalShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-15px) rotate(-12deg)}40%{transform:translateX(13px) rotate(10deg)}60%{transform:translateX(-8px) rotate(-6deg)}}
-
-/* UPDATE 0.6 — fantasy battle HUD redesign */
-body{background:#090d16;color:#f4ead2;font-family:Georgia,system-ui,sans-serif;background-image:radial-gradient(ellipse at 50% 0%,#29334a 0,#111827 55%,#080b12 100%)}
-main{max-width:1180px;padding:12px 18px 26px}
-h1{margin:2px 0;color:#f5d58b;font-family:Georgia,serif;letter-spacing:3px;text-shadow:0 3px 0 #50331d,0 0 16px #e6a34a66}
-.panel{background:linear-gradient(145deg,#171923ee,#090d16f2);border:2px solid #8c7049;border-radius:7px;box-shadow:inset 0 0 0 2px #292b34,0 8px 22px #0009;padding:12px;margin:10px 0}
-.scene{height:clamp(390px,54vw,590px);border:3px solid #806344;border-radius:5px;background:
-linear-gradient(180deg,#f5a77e 0%,#d88c79 23%,#64748a 46%,#384a43 65%,#26372e 100%);image-rendering:pixelated;box-shadow:inset 0 0 70px #10152388}
-.scene:before{content:"";position:absolute;inset:0;background:
-linear-gradient(90deg,#101a1b88 0 8%,transparent 22% 75%,#101a1b77 94%),
-linear-gradient(0deg,#17251f 0 10%,transparent 48%),
-repeating-linear-gradient(90deg,transparent 0 34px,#ffffff08 35px 37px);pointer-events:none}
-.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#080d12a8,transparent 32%,transparent 75%,#10182755)}
-.sun{width:88px;height:88px;right:19%;top:12%;background:#ffe2a5;box-shadow:0 0 55px 18px #ffcf8b77}
-.mount{bottom:35%;border-left-width:230px;border-right-width:230px;border-bottom-width:210px;border-bottom-color:#586777;filter:drop-shadow(0 7px 0 #283a3a)}
-.m2{border-bottom-color:#405b5c}
-.ruin{bottom:32%;left:39%;height:155px;width:170px;border:15px solid #77766c;border-bottom:0;filter:drop-shadow(0 5px 0 #2c3030)}
-.ground{height:34%;background:repeating-linear-gradient(0deg,#354534 0 8px,#3c4b38 9px 13px,#303f32 14px 20px)}
-.path{height:31%;width:56%;left:22%;background:repeating-linear-gradient(0deg,#947856 0 10px,#a88a63 11px 18px);clip-path:polygon(37% 0,63% 0,100% 100%,0 100%)}
-.actor{bottom:24%;filter:drop-shadow(0 8px 4px #000b)}
-.actor.hero{left:23%}.actor.foe{right:18%}
-.actor.hero svg,.actor.foe svg{image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #151515)}
-.scene .slash{top:42%;left:49%;width:150px;height:100px}
-.panel:has(.scene){padding:7px;background:#11151e;border-color:#9c7a4b}
-.panel:has(#heroName){border-color:#a88b5d}
-#heroName,#foeText{color:#ffe3a0}
-.bar{height:12px;border:1px solid #b9a77d;background:#11151a;border-radius:2px;padding:1px}
-.fill{background:linear-gradient(180deg,#a5ef8a,#288c43);box-shadow:0 0 7px #66db77}
-.blue{background:linear-gradient(180deg,#8be0ff,#2871c7)}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.heroBtn,button{font-family:Georgia,system-ui,sans-serif;background:linear-gradient(180deg,#35323a,#171820);border:2px solid #786044;border-radius:5px;color:#f7ebd3;box-shadow:inset 0 0 0 1px #ffffff18,0 3px 0 #080a10;padding:12px}
-.heroBtn span{font-size:29px}
-.heroBtn.active{outline:2px solid #f5c86e;background:linear-gradient(180deg,#72502d,#352419);border-color:#f3c66d}
-.actions{grid-template-columns:repeat(4,minmax(0,1fr))}
-.actions button{min-height:70px;font-size:15px}
-button.primary{background:linear-gradient(180deg,#a95d26,#572817);border-color:#e7ad54;color:#fff0c9}
-#reset{background:linear-gradient(180deg,#33343c,#171920)}
-.log{background:#10141c;border:1px solid #55452f;border-radius:4px;padding:10px;color:#f2dcae}
-.muted{color:#c1b69f}
-@media(max-width:650px){
- main{padding:8px}
- h1{font-size:23px}
- .scene{height:390px}
- .actor{width:78px;height:105px;bottom:24%}
- .actor.hero{left:18%}.actor.foe{right:12%}
- .mount{border-left-width:150px;border-right-width:150px;border-bottom-width:150px}
- .ruin{left:38%;height:115px;width:115px;border-width:10px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
- .actions button{min-height:58px}
+:root{--gold:#e8c47b;--gold2:#8f693b;--ink:#0a0d14;--panel:#151923;--panel2:#202633;--muted:#b8b5aa;--green:#62c77a;--blue:#65b7ef}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:var(--ink);color:#f7efdc;font-family:Georgia,serif}
+body{background:radial-gradient(ellipse at 50% -15%,#344057 0,#111722 50%,#070a10 100%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+#app{width:min(1500px,100%);margin:auto;padding:12px;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:54px minmax(340px,1fr) auto;gap:10px}
+.topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border:1px solid #745a38;background:linear-gradient(90deg,#171a22,#242638,#171a22);box-shadow:inset 0 0 0 1px #ffffff12;border-radius:7px;min-width:0}
+.brand{font-size:clamp(18px,2.8vw,29px);font-weight:bold;letter-spacing:3px;color:#f4d58f;text-shadow:0 2px #553a22}
+.topmeta{display:flex;align-items:center;gap:12px;color:#e8d6ae;font-size:13px}
+.pill{padding:6px 10px;border:1px solid #806541;background:#0e121a;border-radius:5px;white-space:nowrap}
+.arena{position:relative;min-width:0;min-height:0;overflow:hidden;border:3px solid #98764b;border-radius:7px;background:linear-gradient(#edb18b 0%,#c78d7d 24%,#667b83 48%,#3c554b 70%,#26352d 100%);box-shadow:inset 0 0 70px #090d18aa,0 8px 24px #0009}
+.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b151b88,transparent 20% 80%,#10161b66),linear-gradient(0deg,#111a1b99,transparent 45%),repeating-linear-gradient(90deg,transparent 0 54px,#ffffff08 55px 57px);pointer-events:none}
+.sun{position:absolute;right:18%;top:10%;width:clamp(38px,7vw,90px);aspect-ratio:1;border-radius:50%;background:#ffe3ad;box-shadow:0 0 65px 20px #ffcf8b66}
+.mountain{position:absolute;bottom:32%;width:0;height:0;border-left:clamp(100px,17vw,250px) solid transparent;border-right:clamp(100px,17vw,250px) solid transparent;border-bottom:clamp(100px,18vw,230px) solid #586a70;filter:drop-shadow(0 7px #263b3c)}
+.mountain.one{left:-8%}.mountain.two{right:-9%;border-bottom-color:#465c5c}
+.castle{position:absolute;bottom:31%;left:43%;width:17%;height:34%;min-width:80px;background:linear-gradient(90deg,#545b5b,#828078 45%,#4a5051);clip-path:polygon(8% 100%,8% 38%,0 38%,0 22%,15% 22%,15% 0,30% 0,30% 22%,44% 22%,44% 38%,58% 38%,58% 12%,73% 12%,73% 38%,100% 38%,100% 100%);filter:drop-shadow(4px 5px #1d2829)}
+.tree{position:absolute;bottom:25%;width:18%;height:60%;background:linear-gradient(90deg,#172c29,#29443a,#122421);clip-path:polygon(50% 0,80% 28%,66% 28%,95% 57%,70% 56%,100% 88%,0 88%,30% 56%,5% 57%,34% 28%,20% 28%);opacity:.9}
+.tree.left{left:-4%}.tree.right{right:-4%;transform:scaleX(-1)}
+.ground{position:absolute;bottom:0;width:100%;height:34%;background:repeating-linear-gradient(0deg,#27392f 0 9px,#334637 10px 16px,#293b30 17px 24px)}
+.path{position:absolute;bottom:0;left:25%;width:55%;height:35%;background:repeating-linear-gradient(0deg,#8a7356 0 12px,#a48a68 13px 21px);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+.banner{position:absolute;left:30%;top:20%;width:5%;height:28%;background:#6d2f2d;clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%);border-top:5px solid #a7834b;opacity:.85}
+.actor{position:absolute;z-index:3;bottom:17%;width:clamp(74px,11vw,145px);height:clamp(95px,18vw,190px);transform-origin:50% 90%;filter:drop-shadow(0 8px 5px #000b)}
+.actor.hero{left:28%}.actor.foe{right:17%}
+.actor svg{width:100%;height:100%;overflow:visible}
+.actor.idle svg{animation:idle 2.3s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-4px)}}
+.actor.strike{animation:dash .58s ease-in-out}
+@keyframes dash{0%,100%{transform:translateX(0)}35%{transform:translate(48px,-10px) rotate(-7deg)}60%{transform:translate(35px,0) rotate(5deg)}}
+.actor.hurt{animation:hurt .42s ease}
+@keyframes hurt{20%{transform:translateX(-12px) rotate(-10deg);filter:drop-shadow(0 0 15px #ff6767)}55%{transform:translateX(9px) rotate(6deg)}}
+.actor.cast{animation:cast .7s ease}
+@keyframes cast{35%{transform:translateY(-15px) scale(1.1);filter:drop-shadow(0 0 18px #77caff)}}
+.actor.defeat{animation:fall .8s forwards}
+@keyframes fall{to{transform:rotate(85deg) translateY(30px);opacity:0}}
+.sceneFx{position:absolute;z-index:6;left:55%;top:42%;font-size:clamp(22px,4vw,48px);opacity:0;pointer-events:none;text-shadow:0 0 20px currentColor}
+.arena.fx-hit .sceneFx{color:#ffe28b;animation:fx .55s ease-out}
+.arena.fx-magic .sceneFx{color:#8edcff;animation:fx .8s ease-out}
+.arena.fx-heal .sceneFx{color:#9bffb1;animation:fx .8s ease-out}
+@keyframes fx{20%{opacity:1;transform:scale(.5)}55%{opacity:1;transform:scale(1.35)}100%{opacity:0;transform:translateY(-30px) scale(1.5)}}
+.enemyTag{position:absolute;right:10%;top:14%;z-index:4;width:26%;text-align:center;font-size:12px;color:#ffe7b6;text-shadow:0 2px #000}
+.hpTrack,.mpTrack{height:10px;border:1px solid #d0b17b;background:#090d14;border-radius:3px;padding:1px;margin-top:4px;overflow:hidden}
+.hpFill{height:100%;width:100%;background:linear-gradient(#a9f18c,#268d43);transition:width .25s}
+.mpFill{height:100%;width:100%;background:linear-gradient(#a6e5ff,#2875c4);transition:width .25s}
+.side{min-width:0;display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid #80623f;border-radius:7px;background:linear-gradient(145deg,#202430,#0e121a);box-shadow:inset 0 0 0 1px #ffffff0b;padding:10px}
+.cardTitle{font-weight:bold;color:#f5d997;font-size:15px;margin-bottom:7px}
+.selectedInfo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.statName{font-size:14px;color:#f7e5bf}.small{font-size:11px;color:var(--muted)}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.heroBtn{min-width:0;text-align:left;padding:7px 8px;border:1px solid #695438;border-radius:5px;background:linear-gradient(#303440,#171b24);font-size:12px}
+.heroBtn.active{border-color:#f2cb79;background:linear-gradient(#60482b,#302316);box-shadow:0 0 0 1px #f2cb7955}
+.heroBtn:disabled{opacity:.35}
+.heroBtn b{display:block;color:#f6d99c;font-size:13px}.heroBtn span{color:#bdb7aa;font-size:10px}
+.actionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.action{min-height:48px;padding:7px 5px;border:1px solid #8b704b;border-radius:5px;background:linear-gradient(#34333a,#151820);font-size:13px;font-weight:bold}
+.action.primary{background:linear-gradient(#a75d2d,#542718);border-color:#edb65d;color:#fff0cf}
+.action:active,.heroBtn:active{filter:brightness(1.3);transform:translateY(1px)}
+.log{min-height:46px;padding:8px;border:1px solid #5e4a31;border-radius:5px;background:#0b1018;color:#e7d7b5;font-size:12px;line-height:1.35}
+.footerActions{display:flex;gap:6px}
+.footerActions button{flex:1;padding:7px;border:1px solid #66543b;border-radius:5px;background:#20232c;font-size:11px}
+.bottomBar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bottomBar .hint{font-size:11px;color:#a9a18f}
+@media (orientation:landscape) and (max-height:560px){
+ #app{height:100dvh;min-height:0;padding:5px 7px;grid-template-columns:minmax(0,1fr) minmax(225px,27vw);grid-template-rows:35px minmax(0,1fr);gap:6px;overflow:hidden}
+ .topbar{grid-column:1/-1;padding:0 8px}
+ .brand{font-size:18px;letter-spacing:2px}
+ .topmeta{font-size:10px;gap:5px}
+ .pill{padding:4px 6px}
+ .arena{grid-column:1;grid-row:2;min-height:0}
+ .side{grid-column:2;grid-row:2;min-height:0;display:grid;grid-template-rows:auto auto 1fr;gap:5px;overflow:hidden}
+ .card{padding:6px}
+ .cardTitle{font-size:12px;margin-bottom:4px}
+ .statName{font-size:11px}.small{font-size:9px}
+ .hpTrack,.mpTrack{height:7px;margin-top:2px}
+ .roster{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .heroBtn{padding:4px 2px;text-align:center;font-size:9px;line-height:1.1}
+ .heroBtn b{font-size:10px}.heroBtn span{font-size:8px}
+ .actionGrid{gap:4px}
+ .action{min-height:35px;padding:4px 2px;font-size:10px}
+ .log{min-height:28px;padding:5px;font-size:9px}
+ .footerActions button{padding:4px;font-size:9px}
+ .bottomBar{display:none}
+ .actor{width:clamp(62px,10vw,95px);height:clamp(82px,17vh,130px);bottom:15%}
+ .actor.hero{left:28%}.actor.foe{right:14%}
+ .enemyTag{top:10%;right:8%;width:25%;font-size:10px}
 }
-
-/* Landscape-first battle layout */
-@media (orientation:landscape) and (max-height:520px){
- body{overflow:hidden}
- main{max-width:none;height:100dvh;padding:5px 10px;display:grid;grid-template-columns:minmax(0,1fr) 245px;grid-template-rows:auto minmax(0,1fr) auto;gap:5px;overflow:hidden}
- main>h1{grid-column:1;grid-row:1;font-size:clamp(17px,3vh,25px);margin:0;align-self:center}
- main>.muted:first-child{grid-column:1;grid-row:1;align-self:start;font-size:9px}
- main>.muted:nth-of-type(2){display:none}
- main>.panel:has(.scene){grid-column:1;grid-row:2 / 4;margin:0;padding:4px;min-height:0}
- .scene{height:100%;min-height:0}
- .actor{width:76px;height:100px;bottom:20%}
- .actor.hero{left:25%}.actor.foe{right:17%}
- main>.panel:has(#heroName){grid-column:2;grid-row:1;margin:0;padding:7px}
- main>.panel:has(#party){grid-column:2;grid-row:2;margin:0;padding:7px;align-self:stretch}
- main>.panel:has(#party) .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
- .heroBtn{padding:5px;font-size:12px}.heroBtn span{font-size:20px}
- main>.panel:has(.actions){grid-column:2;grid-row:3;margin:0;padding:7px}
- .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0!important}
- .actions button{min-height:36px;padding:5px;font-size:12px}
- .log{min-height:30px;padding:5px;font-size:11px}
- #reset{margin-top:4px!important;padding:6px;font-size:11px}
- main>.muted:last-child{display:none}
-}
-@media (orientation:portrait) and (max-width:900px){
- .rotate-hint{display:none}
-}
-
-/* UPDATE 0.9 — compact landscape mobile layout */
-@media (orientation:landscape) and (max-height:600px){
- html,body{width:100%;height:100%;overflow:hidden}
- main{width:100%;max-width:none;height:100dvh;min-height:0;margin:0;padding:5px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,30vw);grid-template-rows:26px 86px 58px minmax(0,1fr);gap:5px;overflow:hidden}
- main>.muted:first-child{grid-column:1;grid-row:1;font-size:9px;align-self:center}
- main>h1{grid-column:1;grid-row:1;font-size:17px;letter-spacing:2px;margin:0 0 0 145px;align-self:center}
- main>.muted:nth-of-type(2){display:none}
- main>.panel:has(.scene){grid-column:1;grid-row:2 / 5;min-height:0;height:100%;margin:0;padding:4px}
- .scene{height:100%;min-height:0;border-width:2px}
- .sun{width:48px;height:48px;top:9%;right:14%}
- .mount{border-left-width:130px;border-right-width:130px;border-bottom-width:120px;bottom:32%}
- .ruin{height:85px;width:90px;bottom:30%;border-width:8px}
- .ground{height:34%}.path{height:32%}
- .actor{width:70px;height:94px;bottom:20%}
- .actor.hero{left:24%}.actor.foe{right:15%}
- main>.panel:has(#heroName){grid-column:2;grid-row:1 / 3;margin:0;padding:6px;min-height:0}
- main>.panel:has(#heroName)>div{gap:7px!important}
- main>.panel:has(#heroName) b{font-size:13px}
- main>.panel:has(#heroName) .muted{font-size:10px}
- main>.panel:has(#heroName) .bar{height:7px;margin:3px 0 5px}
- main>.panel:has(#party){grid-column:2;grid-row:3;margin:0;padding:5px;min-height:0}
- main>.panel:has(#party)>b{font-size:12px}
- main>.panel:has(#party) .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:3px!important}
- .heroBtn{padding:3px 1px;font-size:9px;line-height:1.1}
- .heroBtn span{font-size:16px}
- .heroBtn small{font-size:8px}
- main>.panel:has(.actions){grid-column:2;grid-row:4;margin:0;padding:5px;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
- main>.panel:has(.actions)>b{font-size:13px}
- .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:3px 0!important}
- .actions button{min-height:34px;padding:4px;font-size:11px;line-height:1.1}
- .log{min-height:28px;padding:4px;font-size:10px;line-height:1.25}
- #reset{margin-top:0!important;padding:5px;font-size:10px}
- main>.muted:last-child{display:none}
+@media (orientation:landscape) and (max-height:390px){
+ #app{grid-template-columns:minmax(0,1fr) 205px;grid-template-rows:29px minmax(0,1fr);padding:3px;gap:4px}
+ .card{padding:4px}.side{gap:3px}
+ .heroBtn{padding:2px 1px}.action{min-height:30px;font-size:9px}
+ .log{min-height:22px;font-size:8px}
+ .brand{font-size:15px}
 }
 @media (orientation:portrait) and (max-width:700px){
- main{padding:10px}
- .scene{height:clamp(240px,42vh,360px)}
+ #app{display:flex;flex-direction:column;padding:9px;gap:8px}
+ .topbar{min-height:48px}
+ .arena{height:clamp(260px,40vh,390px);flex:none}
+ .side{display:flex}
+ .selectedInfo{gap:12px}
+ .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .action{min-height:48px}
 }
-</style></head><body><main><div class="muted">ІГРОВИЙ ПРОТОТИП · UPDATE 0.9</div><h1>LEGENDS OF ELDORIA</h1><div class="muted">Зачарований ліс · Старі руїни</div>
-<section class="panel"><div class="scene"><div class="sun"></div><div class="mount m1"></div><div class="mount m2"></div><div class="ruin"></div><div class="ground"></div><div class="path"></div><div class="actor hero" id="heroSprite">🛡️</div><div class="actor foe idle" id="foeSprite"></div><div class="projectile"></div><svg class="slash" viewBox="0 0 120 80"><path d="M8 68 Q48 -5 112 12 Q58 22 8 68Z" fill="#fff2a0" stroke="#ff9b35" stroke-width="4"/></svg></div></section>
-<section class="panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><b id="heroName">Брон · Воїн</b><div class="muted" id="heroStats">Рівень 1 · 120/120 HP</div><div class="bar"><div id="hpBar" class="fill"></div></div><div class="muted">Мана <span id="mpText">30/30</span></div><div class="bar"><div id="mpBar" class="fill blue"></div></div></div><div><b>Лісовий гоблін</b><div class="muted" id="foeText">90/90 HP</div><div class="bar"><div id="foeBar" class="fill"></div></div></div></div></section>
-<section class="panel"><b>Обери героя</b><div class="grid" id="party" style="margin-top:9px"></div></section>
-<section class="panel"><b>Твій хід</b><div class="actions" style="margin:10px 0"><button class="primary" id="attack">⚔️ Атака</button><button id="skill">✨ Навичка</button><button id="defend">🛡️ Захист</button><button id="potion">🧪 Зілля ×2</button></div><div class="log" id="log">Гоблін перегородив шлях. Обери героя та зроби перший хід.</div><button id="reset" style="margin-top:10px">↻ Почати бій заново</button></section><div class="muted" style="text-align:center">Демо · прогрес поки не зберігається</div></main>
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 1.0</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
+<section class="arena" id="arena">
+<div class="sun"></div><div class="mountain one"></div><div class="mountain two"></div><div class="castle"></div><div class="tree left"></div><div class="tree right"></div><div class="banner"></div><div class="ground"></div><div class="path"></div>
+<div class="enemyTag"><b id="enemyName">Лісовий гоблін · Рівень 1</b><div class="hpTrack"><div class="hpFill" id="foeBar"></div></div><span id="foeText">90/90 HP</span></div>
+<div class="actor hero idle" id="heroSprite"></div><div class="actor foe idle" id="foeSprite"></div><div class="sceneFx" id="sceneFx">✦</div>
+</section>
+<aside class="side">
+<section class="card"><div class="cardTitle">Загін · активний герой</div><div class="selectedInfo"><div><div class="statName" id="heroName">Брон · Воїн</div><div class="small" id="heroStats">Рівень 1 · 120/120 HP</div><div class="hpTrack"><div class="hpFill" id="hpBar"></div></div><div class="small">HP <span id="hpText">120/120</span></div></div><div><div class="statName">Мана</div><div class="small" id="mpText">30/30</div><div class="mpTrack"><div class="mpFill" id="mpBar"></div></div><div class="small">XP <span id="xpText">0</span></div></div></div></section>
+<section class="card"><div class="cardTitle">Обери героя</div><div class="roster" id="party"></div></section>
+<section class="card" style="display:flex;flex-direction:column;gap:6px;min-height:0"><div class="cardTitle">Твій хід</div><div class="actionGrid"><button class="action primary" id="attack">⚔ Атака</button><button class="action" id="skill">✨ Навичка</button><button class="action" id="defend">🛡 Захист</button><button class="action" id="potion">🧪 Зілля ×2</button></div><div class="log" id="log" aria-live="polite">Загін увійшов до Зачарованого лісу. Обери героя та починай бій.</div><div class="footerActions"><button id="reset">↻ Новий бій</button><button id="sound" aria-pressed="false">♫ Звук: вимкнено</button></div></section>
+</aside>
+<footer class="bottomBar"><span class="hint">Підказка: перемикай героїв, комбінуй навички та захист.</span><span class="hint">Автозбереження прогресу на цьому пристрої</span></footer>
+</div>
 <script>
-const heroes=[{n:'Брон',r:'Воїн',e:'🛡️',hp:120,mhp:120,mp:30,mmp:30,atk:22,sk:42,cost:10,sn:'Могутній удар'},{n:'Елара',r:'Маг',e:'🧙',hp:75,mhp:75,mp:65,mmp:65,atk:12,sk:48,cost:18,sn:'Вогняна куля'},{n:'Каель',r:'Лучник',e:'🏹',hp:90,mhp:90,mp:40,mmp:40,atk:19,sk:36,cost:12,sn:'Потрійний постріл'},{n:'Сера',r:'Паладин',e:'⚔️',hp:110,mhp:110,mp:50,mmp:50,atk:16,sk:0,cost:16,sn:'Світле зцілення'}];let sel=0,ehp=90,pots=2,guard=false,done=false,xp=0;const $=x=>document.getElementById(x);
+const $=id=>document.getElementById(id);
+const defaults=[
+{n:'Брон',r:'Воїн',hp:150,mhp:150,mp:35,mmp:35,atk:25,sk:46,cost:12,sn:'Могутній удар',e:'⚔'},
+{n:'Елара',r:'Маг',hp:95,mhp:95,mp:85,mmp:85,atk:14,sk:58,cost:20,sn:'Вогняна куля',e:'✦'},
+{n:'Каель',r:'Лучник',hp:115,mhp:115,mp:50,mmp:50,atk:22,sk:42,cost:15,sn:'Потрійний постріл',e:'➶'},
+{n:'Сера',r:'Паладин',hp:140,mhp:140,mp:65,mmp:65,atk:18,sk:0,cost:18,sn:'Світле зцілення',e:'✚'}
+];
+let heroes=defaults.map(x=>({...x})),sel=0,wave=1,enemyMax=95,ehp=95,pots=3,guard=false,done=false,xp=0,gold=0,turn=0,sound=false;
+const enemyNames=['Лісовий гоблін','Гоблін-розбійник','Орк-воєвода','Тіньовий скелет','Вартовий руїн'];
 function heroArt(role){
-const cfg={
-'Воїн':{armor:'#38485d',trim:'#c2a36b',cloth:'#8d2932',weapon:'sword'},
-'Маг':{armor:'#302b5d',trim:'#8e70ce',cloth:'#573c91',weapon:'staff'},
-'Лучник':{armor:'#35543b',trim:'#9caa70',cloth:'#6b8749',weapon:'bow'},
-'Паладин':{armor:'#c5cbd0',trim:'#e7c46d',cloth:'#e8e1cf',weapon:'hammer'}
-}[role]||{armor:'#38485d',trim:'#c2a36b',cloth:'#8d2932',weapon:'sword'};
-let weapon=cfg.weapon==='staff'?'<path d="M83 95 L91 10" stroke="#795638" stroke-width="6"/><path d="M91 12 Q76 0 89 0 Q103 0 91 12" fill="#8bdcff" stroke="#d8f5ff" stroke-width="3"/>':cfg.weapon==='bow'?'<path d="M82 24 Q110 65 82 106" fill="none" stroke="#c48b48" stroke-width="6"/><path d="M82 24 L82 106" stroke="#e8d8ae" stroke-width="2"/>':cfg.weapon==='hammer'?'<path d="M85 85 L95 25" stroke="#8b6b43" stroke-width="7"/><path d="M77 24 L105 24 L105 42 L77 42Z" fill="#d7dce1" stroke="#8b754c" stroke-width="4"/>':'<path d="M82 88 L102 14" stroke="#bfc9d4" stroke-width="6"/><path d="M94 27 L108 8 L104 35Z" fill="#f3e1a0" stroke="#8a744c" stroke-width="2"/>';
-return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff0c4"/><stop offset=".45" stop-color="'+cfg.trim+'"/><stop offset="1" stop-color="#40352b"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="'+cfg.cloth+'"/><stop offset="1" stop-color="#171b29"/></linearGradient></defs><ellipse cx="58" cy="142" rx="34" ry="6" fill="#080b10" opacity=".7"/><path d="M36 52 Q12 68 20 129 L43 136 L56 91 L74 137 L99 128 Q104 78 75 52Z" fill="url(#cloth)" stroke="#171923" stroke-width="4"/><path d="M37 53 L58 71 L77 52 L89 105 L27 105Z" fill="'+cfg.armor+'" stroke="'+cfg.trim+'" stroke-width="4"/><path d="M37 62 L58 79 L78 62 L73 99 L43 99Z" fill="url(#metal)" stroke="#403a36" stroke-width="2"/><path d="M47 68 L58 85 L69 68" fill="none" stroke="'+cfg.trim+'" stroke-width="4"/><path d="M43 26 Q58 7 75 27 L72 51 Q58 67 43 51Z" fill="#c98f69" stroke="#382b2a" stroke-width="3"/><path d="M39 32 Q34 6 60 7 Q83 7 79 34 L70 26 L46 27Z" fill="'+(role==='Маг'?'#28213f':cfg.armor)+'" stroke="'+cfg.trim+'" stroke-width="4"/><path d="M47 39 L53 39 M64 39 L70 39" stroke="#211d1d" stroke-width="3"/><path d="M48 51 Q59 57 69 50" fill="none" stroke="#6d3930" stroke-width="2"/><path d="M31 64 L15 89 L24 98 L43 76 M80 64 L96 85 L88 96 L70 76" fill="none" stroke="#c98f69" stroke-width="11" stroke-linecap="round"/><path d="M29 105 L27 137 L48 137 L53 108 M66 108 L72 137 L94 137 L86 105" fill="#282a32" stroke="#15171d" stroke-width="4"/><path d="M27 132 L48 132 M72 132 L94 132" stroke="'+cfg.trim+'" stroke-width="4"/><path d="M50 89 L58 98 L67 89" fill="none" stroke="'+cfg.trim+'" stroke-width="3"/>'+weapon+'</svg>'
+const p={'Воїн':['#34485f','#c5a36b','#8b2935'],'Маг':['#302958','#a78be0','#62459a'],'Лучник':['#35533c','#a6b77a','#66864d'],'Паладин':['#c5cbd0','#f0cf7b','#e6e0d1']}[role];
+const w=role==='Маг'?'<path d="M89 110 L99 12" stroke="#805a37" stroke-width="6"/><circle cx="99" cy="13" r="10" fill="#8adfff" stroke="#e1faff" stroke-width="3"/>':role==='Лучник'?'<path d="M88 25 Q118 72 88 118" fill="none" stroke="#c38b4c" stroke-width="6"/><path d="M88 25 L88 118" stroke="#f0ddb4" stroke-width="2"/>':role==='Паладин'?'<path d="M88 94 L101 33" stroke="#8a6b45" stroke-width="7"/><path d="M82 24 L110 24 L110 43 L82 43Z" fill="#e0e3e6" stroke="#a78a58" stroke-width="3"/>':'<path d="M88 95 L106 13" stroke="#c8d5e2" stroke-width="6"/><path d="M98 28 L113 8 L108 39Z" fill="#f5e5ae"/>';
+return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="58" cy="143" rx="35" ry="5" fill="#080b10" opacity=".7"/><path d="M36 51 Q12 73 20 130 L45 137 L58 91 L76 137 L101 128 Q103 76 76 51Z" fill="'+p[2]+'" stroke="#171923" stroke-width="4"/><path d="M36 54 L59 72 L79 54 L91 108 L26 108Z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M40 62 L59 82 L75 62 L72 101 L44 101Z" fill="'+p[1]+'" stroke="#554635" stroke-width="2"/><path d="M43 25 Q59 7 76 27 L72 52 Q59 66 43 51Z" fill="#c98f69" stroke="#382b2a" stroke-width="3"/><path d="M38 32 Q34 5 61 7 Q84 8 80 35 L71 27 L45 28Z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M47 40 L54 40 M64 40 L71 40" stroke="#211d1d" stroke-width="3"/><path d="M31 64 L14 91 L25 100 L44 76 M81 64 L98 87 L88 98 L71 76" fill="none" stroke="#c98f69" stroke-width="11" stroke-linecap="round"/><path d="M30 108 L28 138 L49 138 L54 110 M67 110 L73 138 L96 138 L87 108" fill="#282a32" stroke="#15171d" stroke-width="4"/>'+w+'</svg>';
 }
-function goblinArt(){return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gskin" x2="0" y2="1"><stop stop-color="#a1c45b"/><stop offset="1" stop-color="#405a2b"/></linearGradient></defs><ellipse cx="60" cy="143" rx="34" ry="6" fill="#080b10" opacity=".7"/><path d="M36 58 L23 127 L49 135 L61 91 L75 134 L99 124 L83 55Z" fill="url(#gskin)" stroke="#28351d" stroke-width="4"/><path d="M34 62 L60 78 L85 60 L92 105 L28 105Z" fill="#5c4934" stroke="#322b24" stroke-width="4"/><path d="M31 32 L10 17 L37 22 L58 9 L80 20 L108 11 L87 45 Q88 71 60 72 Q31 70 31 32Z" fill="url(#gskin)" stroke="#304322" stroke-width="5"/><path d="M38 41 L51 42 M67 42 L80 40" stroke="#fff0a8" stroke-width="8"/><path d="M44 55 Q60 68 77 52" fill="#2a211a" stroke="#34251c" stroke-width="4"/><path d="M45 54 L50 66 L56 57 M67 57 L73 66 L78 53" fill="#f4e8cf"/><path d="M34 69 L13 99 L24 107 L48 81 M84 68 L107 95 L96 105 L72 80" stroke="#83a94c" stroke-width="12" stroke-linecap="round"/><path d="M33 123 L25 142 L51 142 L57 125 M69 125 L75 142 L101 142 L90 122" fill="#463a2d" stroke="#1e241b" stroke-width="4"/><path d="M94 85 L110 29" stroke="#8c7150" stroke-width="6"/><path d="M101 36 L115 22 L111 48Z" fill="#b9c0bd" stroke="#514a42" stroke-width="3"/><path d="M37 79 L82 90" stroke="#b18b54" stroke-width="5"/></svg>'}
-function render(){$('foeSprite').innerHTML=goblinArt();let h=heroes[sel];$('party').innerHTML=heroes.map((v,i)=>'<button class="heroBtn '+(i===sel?'active':'')+'" data-i="'+i+'"><span>'+v.e+'</span>'+v.n+'<small style="display:block">'+v.r+'</small></button>').join('');document.querySelectorAll('.heroBtn').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});$('heroSprite').innerHTML=heroArt(h.r);$('heroSprite').classList.add('idle');$('heroName').textContent=h.n+' · '+h.r;$('heroStats').textContent='Рівень 1 · '+h.hp+'/'+h.mhp+' HP · XP '+xp;$('hpBar').style.width=100*h.hp/h.mhp+'%';$('mpText').textContent=h.mp+'/'+h.mmp;$('mpBar').style.width=100*h.mp/h.mmp+'%';$('foeText').textContent=ehp+'/'+90+' HP';$('foeBar').style.width=100*ehp/90+'%';$('skill').textContent='✨ '+h.sn+' ('+h.cost+' мани)';$('potion').textContent='🧪 Зілля ×'+pots;for(let id of ['attack','skill','defend','potion'])$(id).disabled=done||h.hp<=0;$('skill').disabled=$('skill').disabled||h.mp<h.cost;$('potion').disabled=$('potion').disabled||!pots||h.hp===h.mhp}
+function goblinArt(){return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="143" rx="35" ry="5" fill="#080b10" opacity=".7"/><path d="M36 58 L23 128 L49 136 L61 91 L75 135 L99 124 L83 55Z" fill="#739746" stroke="#28351d" stroke-width="4"/><path d="M34 62 L60 78 L85 60 L92 105 L28 105Z" fill="#59452f" stroke="#322b24" stroke-width="4"/><path d="M31 32 L10 17 L37 22 L58 9 L80 20 L108 11 L87 45 Q88 71 60 72 Q31 70 31 32Z" fill="#8eb553" stroke="#304322" stroke-width="5"/><path d="M38 41 L51 42 M67 42 L80 40" stroke="#fff0a8" stroke-width="8"/><path d="M44 55 Q60 68 77 52" fill="#2a211a" stroke="#34251c" stroke-width="4"/><path d="M34 69 L13 99 L24 107 L48 81 M84 68 L107 95 L96 105 L72 80" stroke="#83a94c" stroke-width="12" stroke-linecap="round"/><path d="M33 123 L25 142 L51 142 L57 125 M69 125 L75 142 L101 142 L90 122" fill="#463a2d" stroke="#1e241b" stroke-width="4"/><path d="M94 85 L110 29" stroke="#8c7150" stroke-width="6"/><path d="M101 36 L115 22 L111 48Z" fill="#b9c0bd" stroke="#514a42" stroke-width="3"/></svg>'}
+function render(){
+const h=heroes[sel];$('heroSprite').innerHTML=heroArt(h.r);$('foeSprite').innerHTML=goblinArt();
+$('heroName').textContent=h.n+' · '+h.r;$('heroStats').textContent='Рівень '+(1+Math.floor(xp/100))+' · '+h.hp+'/'+h.mhp+' HP';$('hpText').textContent=h.hp+'/'+h.mhp;$('hpBar').style.width=100*h.hp/h.mhp+'%';$('mpText').textContent=h.mp+'/'+h.mmp;$('mpBar').style.width=100*h.mp/h.mmp+'%';$('xpText').textContent=xp;
+$('foeText').textContent=ehp+'/'+enemyMax+' HP';$('foeBar').style.width=100*ehp/enemyMax+'%';$('enemyName').textContent=enemyNames[(wave-1)%enemyNames.length]+' · Рівень '+wave;
+$('roundLabel').textContent='ХВИЛЯ '+wave+'/5';$('gold').textContent=gold;$('levelLabel').textContent='Рівень '+(1+Math.floor(xp/100));
+$('party').innerHTML=heroes.map((v,i)=>'<button class="heroBtn '+(i===sel?'active':'')+'" data-i="'+i+'" '+(v.hp<=0?'disabled':'')+'><b>'+v.e+' '+v.n+'</b><span>'+v.r+' · '+v.hp+'/'+v.mhp+' HP</span></button>').join('');
+document.querySelectorAll('.heroBtn').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
+$('skill').textContent='✨ '+h.sn+' · '+h.cost+' MP';$('potion').textContent='🧪 Зілля ×'+pots;
+for(const id of ['attack','skill','defend','potion'])$(id).disabled=done||h.hp<=0;
+$('skill').disabled=$('skill').disabled||h.mp<h.cost;$('potion').disabled=$('potion').disabled||pots<=0||h.hp===h.mhp;
+}
 function say(t){$('log').textContent=t}
-function slashEffect(){const s=document.querySelector('.scene');s.classList.remove('slashing');void s.offsetWidth;s.classList.add('slashing');setTimeout(()=>s.classList.remove('slashing'),500)}function flash(id,type='hurt'){const el=$(id);el.classList.remove('strike','hurt','cast');void el.offsetWidth;el.classList.add(type);setTimeout(()=>el.classList.remove(type),700)}
-function sceneFx(name){const s=document.querySelector('.scene');s.classList.remove('impact','critical','healing');void s.offsetWidth;s.classList.add(name);setTimeout(()=>s.classList.remove(name),950)}function rangedEffect(){const s=document.querySelector('.scene');s.classList.remove('arrow-shot');void s.offsetWidth;s.classList.add('arrow-shot');setTimeout(()=>s.classList.remove('arrow-shot'),600)}function spellShot(){const s=document.querySelector('.scene');s.classList.remove('magic-shot');void s.offsetWidth;s.classList.add('magic-shot');setTimeout(()=>s.classList.remove('magic-shot'),700)}function magicEffect(){const s=document.querySelector('.scene');s.classList.remove('magic');void s.offsetWidth;s.classList.add('magic');setTimeout(()=>s.classList.remove('magic'),700)}
-function enemyTurn(){if(done)return;let living=heroes.filter(h=>h.hp>0);if(!living.length){done=true;say('Загін переможений. Натисни «Почати бій заново», щоб спробувати ще раз.');render();return}let h=living[Math.floor(Math.random()*living.length)],d=guard?5:14;guard=false;h.hp=Math.max(0,h.hp-d);flash('heroSprite','hurt');say('Гоблін атакує '+h.n+' і завдає '+d+' шкоди.');render()}
-function act(k){if(done)return;let h=heroes[sel];if(h.hp<=0)return;if(k==='a'){const crit=Math.random()<.18,damage=crit?Math.round(h.atk*1.8):h.atk;ehp=Math.max(0,ehp-damage);flash('heroSprite','strike');flash('foeSprite',crit?'critical-hit':'hurt');if(h.r==='Лучник')rangedEffect();else slashEffect();sceneFx(crit?'critical':'impact');say(h.n+(crit?' завдає КРИТИЧНОГО удару на ':' завдає ')+damage+' шкоди.')}if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Паладин'){let n=Math.min(35,h.mhp-h.hp);h.hp+=n;flash('heroSprite','heal');sceneFx('healing');say('Світле зцілення відновило '+n+' HP.')}else{ehp=Math.max(0,ehp-h.sk);flash('heroSprite','cast');flash('foeSprite','hurt');magicEffect();spellShot();say(h.sn+' завдає '+h.sk+' шкоди.')}}if(k==='d'){guard=true;say(h.n+' готується блокувати наступну атаку.')}if(k==='p'){if(!pots||h.hp===h.mhp)return;let n=Math.min(35,h.mhp-h.hp);h.hp+=n;pots--;say(h.n+' відновлює '+n+' HP.')}if(ehp<=0){done=true;xp+=40;$('foeSprite').classList.remove('hurt');$('foeSprite').classList.add('defeat');say('Перемога! Гоблін переможений. Отримано 40 XP та 12 золотих монет.');render();return}render();setTimeout(enemyTurn,450)}
-$('attack').onclick=()=>act('a');$('skill').onclick=()=>act('s');$('defend').onclick=()=>act('d');$('potion').onclick=()=>act('p');$('reset').onclick=()=>{heroes.forEach(h=>{h.hp=h.mhp;h.mp=h.mmp});ehp=90;pots=2;guard=false;done=false;xp=0;sel=0;say('Бій починається знову. Обери героя.');render()};render();
-</script></body></html>
+function animate(id,cls){const el=$(id);el.classList.remove('strike','hurt','cast','defeat');void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),850)}
+function fx(type){const a=$('arena');a.classList.remove('fx-hit','fx-magic','fx-heal');$('sceneFx').textContent=type==='fx-heal'?'✚ ✦ ✚':type==='fx-magic'?'✦ ✧ ✦':'✷';void a.offsetWidth;a.classList.add(type);setTimeout(()=>a.classList.remove(type),900)}
+function living(){return heroes.filter(h=>h.hp>0)}
+function enemyTurn(){
+if(done)return;const targets=living();if(!targets.length){done=true;say('Загін переможений. Натисни «Новий бій», щоб спробувати ще раз.');render();return}
+const target=targets[Math.floor(Math.random()*targets.length)],d=guard?6:Math.round(12+wave*2);guard=false;target.hp=Math.max(0,target.hp-d);if(heroes[sel]===target)animate('heroSprite','hurt');say(enemyNames[(wave-1)%enemyNames.length]+' атакує '+target.n+' на '+d+' шкоди.');
+if(!living().length){done=true;say('Загін переможений. Натисни «Новий бій», щоб спробувати ще раз.')}
+render();
+}
+function nextWave(){
+if(wave>=5){done=true;gold+=100;say('Перемога! Усі п’ять хвиль пройдено. Бонус: 100 золота.');save();render();return}
+wave++;enemyMax=95+wave*28;ehp=enemyMax;heroes.forEach(h=>{h.hp=Math.min(h.mhp,h.hp+12);h.mp=Math.min(h.mmp,h.mp+8)});say('Наступна хвиля! На стежці з’явився новий ворог.');render();
+}
+function act(k){
+if(done)return;const h=heroes[sel];if(h.hp<=0)return;
+if(k==='a'){const crit=Math.random()<.18,dmg=crit?Math.round(h.atk*1.8):h.atk;ehp=Math.max(0,ehp-dmg);animate('heroSprite','strike');animate('foeSprite','hurt');fx('fx-hit');say(h.n+(crit?' завдає КРИТИЧНОГО удару: ':' атакує: ')+dmg+' шкоди.')}
+if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Паладин'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Світле зцілення: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
+if(k==='d'){guard=true;say(h.n+' готується блокувати наступну атаку.')}
+if(k==='p'){if(!pots||h.hp===h.mhp)return;const heal=Math.min(45,h.mhp-h.hp);h.hp+=heal;pots--;fx('fx-heal');say(h.n+' відновлює '+heal+' HP.')}
+if(ehp<=0){gold+=18;xp+=35;animate('foeSprite','defeat');say('Ворог переможений! +35 XP, +18 золота.');save();render();setTimeout(nextWave,900);return}
+render();setTimeout(enemyTurn,520);
+}
+function save(){try{localStorage.setItem('eldoria-save',JSON.stringify({xp,gold,wave,pots,heroes:heroes.map(h=>({hp:h.hp,mp:h.mp}))}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('eldoria-save')||'null');if(d){xp=d.xp||0;gold=d.gold||0;wave=Math.min(5,Math.max(1,d.wave||1));pots=d.pots??3;if(d.heroes)d.heroes.forEach((v,i)=>{if(heroes[i]){heroes[i].hp=v.hp;heroes[i].mp=v.mp}});enemyMax=95+(wave-1)*28;ehp=enemyMax}}catch(e){}}
+$('attack').onclick=()=>act('a');$('skill').onclick=()=>act('s');$('defend').onclick=()=>act('d');$('potion').onclick=()=>act('p');
+$('reset').onclick=()=>{heroes=defaults.map(x=>({...x}));sel=0;wave=1;enemyMax=95;ehp=95;pots=3;guard=false;done=false;xp=0;gold=0;try{localStorage.removeItem('eldoria-save')}catch(e){}say('Новий похід починається!');render()};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫ Звук: увімкнено':'♫ Звук: вимкнено';$('sound').setAttribute('aria-pressed',String(sound));say(sound?'Звуковий режим позначено як увімкнений.':'Звуковий режим вимкнено.')};
+load();render();
+</script>
+</body></html>
