@@ -114,7 +114,7 @@ button:disabled{opacity:.38;cursor:default}
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 1.0</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
+<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 1.1</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
 <section class="arena" id="arena">
 <div class="sun"></div><div class="mountain one"></div><div class="mountain two"></div><div class="castle"></div><div class="tree left"></div><div class="tree right"></div><div class="banner"></div><div class="ground"></div><div class="path"></div>
 <div class="enemyTag"><b id="enemyName">Лісовий гоблін · Рівень 1</b><div class="hpTrack"><div class="hpFill" id="foeBar"></div></div><span id="foeText">90/90 HP</span></div>
@@ -146,7 +146,7 @@ function goblinArt(){return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org
 function render(){
 const h=heroes[sel];$('heroSprite').innerHTML=heroArt(h.r);$('foeSprite').innerHTML=goblinArt();
 $('heroName').textContent=h.n+' · '+h.r;$('heroStats').textContent='Рівень '+(1+Math.floor(xp/100))+' · '+h.hp+'/'+h.mhp+' HP';$('hpText').textContent=h.hp+'/'+h.mhp;$('hpBar').style.width=100*h.hp/h.mhp+'%';$('mpText').textContent=h.mp+'/'+h.mmp;$('mpBar').style.width=100*h.mp/h.mmp+'%';$('xpText').textContent=xp;
-$('foeText').textContent=ehp+'/'+enemyMax+' HP';$('foeBar').style.width=100*ehp/enemyMax+'%';$('enemyName').textContent=enemyNames[(wave-1)%enemyNames.length]+' · Рівень '+wave;
+$('foeText').textContent=ehp+'/'+enemyMax+' HP';$('foeBar').style.width=100*ehp/enemyMax+'%';$('enemyName').textContent=enemyNames[(wave-1)%enemyNames.length]+' · Рівень '+wave;$('foeSprite').style.filter=wave===1?'':wave===2?'hue-rotate(18deg) saturate(1.2)':wave===3?'hue-rotate(65deg) saturate(1.5)':wave===4?'grayscale(.65) hue-rotate(180deg)':'hue-rotate(280deg) saturate(1.6)';$('foeSprite').style.transform='scale('+(1+(wave-1)*.055)+')';
 $('roundLabel').textContent='ХВИЛЯ '+wave+'/5';$('gold').textContent=gold;$('levelLabel').textContent='Рівень '+(1+Math.floor(xp/100));
 $('party').innerHTML=heroes.map((v,i)=>'<button class="heroBtn '+(i===sel?'active':'')+'" data-i="'+i+'" '+(v.hp<=0?'disabled':'')+'><b>'+v.e+' '+v.n+'</b><span>'+v.r+' · '+v.hp+'/'+v.mhp+' HP</span></button>').join('');
 document.querySelectorAll('.heroBtn').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
@@ -162,11 +162,11 @@ function enemyTurn(){
 if(done)return;const targets=living();if(!targets.length){done=true;say('Загін переможений. Натисни «Новий бій», щоб спробувати ще раз.');render();return}
 const target=targets[Math.floor(Math.random()*targets.length)],d=guard?6:Math.round(12+wave*2);guard=false;target.hp=Math.max(0,target.hp-d);if(heroes[sel]===target)animate('heroSprite','hurt');say(enemyNames[(wave-1)%enemyNames.length]+' атакує '+target.n+' на '+d+' шкоди.');
 if(!living().length){done=true;say('Загін переможений. Натисни «Новий бій», щоб спробувати ще раз.')}
-render();
+if(heroes[sel].hp<=0){const next=heroes.findIndex(h=>h.hp>0);if(next>=0)sel=next;}save();render();
 }
 function nextWave(){
 if(wave>=5){done=true;gold+=100;say('Перемога! Усі п’ять хвиль пройдено. Бонус: 100 золота.');save();render();return}
-wave++;enemyMax=95+wave*28;ehp=enemyMax;heroes.forEach(h=>{h.hp=Math.min(h.mhp,h.hp+12);h.mp=Math.min(h.mmp,h.mp+8)});say('Наступна хвиля! На стежці з’явився новий ворог.');render();
+wave++;done=false;enemyMax=95+wave*28;ehp=enemyMax;heroes.forEach(h=>{h.hp=Math.min(h.mhp,h.hp+18);h.mp=Math.min(h.mmp,h.mp+12)});say('Наступна хвиля! Загін відновив частину сил.');save();render();
 }
 function act(k){
 if(done)return;const h=heroes[sel];if(h.hp<=0)return;
@@ -174,7 +174,7 @@ if(k==='a'){const crit=Math.random()<.18,dmg=crit?Math.round(h.atk*1.8):h.atk;eh
 if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Паладин'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Світле зцілення: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
 if(k==='d'){guard=true;say(h.n+' готується блокувати наступну атаку.')}
 if(k==='p'){if(!pots||h.hp===h.mhp)return;const heal=Math.min(45,h.mhp-h.hp);h.hp+=heal;pots--;fx('fx-heal');say(h.n+' відновлює '+heal+' HP.')}
-if(ehp<=0){gold+=18;xp+=35;animate('foeSprite','defeat');say('Ворог переможений! +35 XP, +18 золота.');save();render();setTimeout(nextWave,900);return}
+if(ehp<=0){done=true;gold+=18;xp+=35;animate('foeSprite','defeat');say('Ворог переможений! +35 XP, +18 золота.');save();render();setTimeout(nextWave,900);return}
 render();setTimeout(enemyTurn,520);
 }
 function save(){try{localStorage.setItem('eldoria-save',JSON.stringify({xp,gold,wave,pots,heroes:heroes.map(h=>({hp:h.hp,mp:h.mp}))}))}catch(e){}}
