@@ -110,30 +110,54 @@ button:disabled{opacity:.38;cursor:default}
  .action{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ELDORIA 2.0 — layered cinematic environment */
+.arena{background:linear-gradient(180deg,#1a233d 0%,#8a5870 19%,#e5a46d 32%,#56666c 43%,#293d3a 62%,#141d1b 100%);isolation:isolate}
+.arena:before{z-index:1;background:radial-gradient(ellipse at 78% 24%,#ffd9a255,transparent 37%),linear-gradient(0deg,#080c0bbb,transparent 40%);pointer-events:none}
+.skyGlow{position:absolute;inset:0;background:radial-gradient(circle at 78% 23%,#fff3bd 0 2.5%,#ffb87b 3%,#f7a47655 10%,transparent 31%)}
+.farCliffs{position:absolute;inset:18% 0 22%;background:linear-gradient(180deg,#4b4c62,#283b3d);clip-path:polygon(0 40%,8% 20%,17% 35%,25% 8%,35% 31%,44% 18%,55% 44%,65% 9%,75% 25%,85% 0,100% 24%,100% 100%,0 100%);opacity:.82;filter:drop-shadow(0 12px 15px #101a20)}
+.waterfall{position:absolute;left:73%;top:38%;width:7%;height:30%;background:repeating-linear-gradient(90deg,#b5d9dbba 0 4px,#709ba6bb 6px 10px,transparent 12px 16px);clip-path:polygon(14% 0,92% 0,100% 100%,0 100%);filter:blur(2px);animation:water 2.2s linear infinite}
+@keyframes water{50%{background-position:14px 0;opacity:.7}}
+.ruinGate{position:absolute;left:40%;bottom:28%;width:21%;height:50%;background:linear-gradient(90deg,#202a2c 0 8%,#8b8474 11% 19%,#383c3b 23% 77%,#928776 80% 88%,#222b2d 92%);clip-path:polygon(0 100%,0 37%,7% 37%,7% 23%,18% 9%,37% 0,63% 0,82% 9%,93% 23%,93% 37%,100% 37%,100% 100%,72% 100%,72% 39%,65% 27%,35% 27%,28% 39%,28% 100%);filter:drop-shadow(8px 8px 4px #0d1719aa)}
+.pineLine{position:absolute;inset:24% 0 26%;background:repeating-conic-gradient(from 25deg at 50% 0%,#182f2c 0 35deg,transparent 35deg 80deg);clip-path:polygon(0 65%,4% 16%,8% 65%,13% 0,18% 65%,23% 20%,28% 65%,33% 5%,38% 65%,45% 20%,50% 65%,58% 0,64% 65%,71% 13%,76% 65%,83% 0,88% 65%,94% 15%,100% 65%,100% 100%,0 100%);opacity:.6}
+.ground{background:radial-gradient(ellipse at 50% 90%,#74644b 0,#4b4937 38%,#26382e 75%,#16291f 100%);box-shadow:0 -15px 25px #1c3025}
+.path{background:repeating-linear-gradient(170deg,#8a785b 0 8px,#5c5848 9px 11px,#8e7959 12px 27px);opacity:.8;clip-path:polygon(20% 0,78% 0,100% 100%,0 100%)}
+.embers{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffcf75 0 1px,transparent 2px),radial-gradient(circle,#f7a454 0 1px,transparent 2px);background-size:91px 77px,139px 101px;animation:embers 9s linear infinite;opacity:.55}
+@keyframes embers{to{background-position:45px -200px,-35px -170px}}
+.banner{left:36%;top:25%;height:22%;z-index:1;background:linear-gradient(90deg,#5b1722,#9c403b,#4d1820);box-shadow:3px 2px 8px #0008}
+.actor{z-index:4;filter:drop-shadow(0 8px 5px #000d) drop-shadow(0 0 9px #edbc6555)}
+.actor.hero{left:24%}.actor.foe{right:17%}
+.actor.idle svg{animation:idle 2.4s ease-in-out infinite}
+.actor.strike{animation:dash .58s cubic-bezier(.2,.8,.3,1)}
+.actor.cast svg{filter:drop-shadow(0 0 14px #ac82ff)}
+.enemyTag{z-index:5}
+.heroBtn b{letter-spacing:.2px}
+.action.primary{background:linear-gradient(160deg,#a56529,#7c321c 50%,#321711);box-shadow:inset 0 1px #ffd69d,0 0 12px #b76d2744}
+@media (orientation:landscape) and (max-height:560px){.ruinGate{height:58%}.actor.hero{left:25%}.actor.foe{right:13%}}
 </style>
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 1.1</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
+<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 2.0</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
 <section class="arena" id="arena">
-<div class="sun"></div><div class="mountain one"></div><div class="mountain two"></div><div class="castle"></div><div class="tree left"></div><div class="tree right"></div><div class="banner"></div><div class="ground"></div><div class="path"></div>
+<div class="skyGlow"></div><div class="farCliffs"></div><div class="waterfall"></div><div class="ruinGate"></div><div class="castle"></div><div class="pineLine"></div><div class="banner"></div><div class="ground"></div><div class="path"></div><div class="embers"></div>
 <div class="enemyTag"><b id="enemyName">Лісовий гоблін · Рівень 1</b><div class="hpTrack"><div class="hpFill" id="foeBar"></div></div><span id="foeText">90/90 HP</span></div>
 <div class="actor hero idle" id="heroSprite"></div><div class="actor foe idle" id="foeSprite"></div><div class="sceneFx" id="sceneFx">✦</div>
 </section>
 <aside class="side">
 <section class="card"><div class="cardTitle">Загін · активний герой</div><div class="selectedInfo"><div><div class="statName" id="heroName">Брон · Воїн</div><div class="small" id="heroStats">Рівень 1 · 120/120 HP</div><div class="hpTrack"><div class="hpFill" id="hpBar"></div></div><div class="small">HP <span id="hpText">120/120</span></div></div><div><div class="statName">Мана</div><div class="small" id="mpText">30/30</div><div class="mpTrack"><div class="mpFill" id="mpBar"></div></div><div class="small">XP <span id="xpText">0</span></div></div></div></section>
 <section class="card"><div class="cardTitle">Обери героя</div><div class="roster" id="party"></div></section>
-<section class="card" style="display:flex;flex-direction:column;gap:6px;min-height:0"><div class="cardTitle">Твій хід</div><div class="actionGrid"><button class="action primary" id="attack">⚔ Атака</button><button class="action" id="skill">✨ Навичка</button><button class="action" id="defend">🛡 Захист</button><button class="action" id="potion">🧪 Зілля ×2</button></div><div class="log" id="log" aria-live="polite">Загін увійшов до Зачарованого лісу. Обери героя та починай бій.</div><div class="footerActions"><button id="reset">↻ Новий бій</button><button id="sound" aria-pressed="false">♫ Звук: вимкнено</button></div></section>
+<section class="card" style="display:flex;flex-direction:column;gap:6px;min-height:0"><div class="cardTitle">Твій хід</div><div class="actionGrid"><button class="action primary" id="attack">Атака</button><button class="action" id="skill">Навичка</button><button class="action" id="defend">Захист</button><button class="action" id="potion">Зілля ×2</button></div><div class="log" id="log" aria-live="polite">Загін увійшов до Зачарованого лісу. Обери героя та починай бій.</div><div class="footerActions"><button id="reset">↻ Новий бій</button><button id="sound" aria-pressed="false">♫ Звук: вимкнено</button></div></section>
 </aside>
 <footer class="bottomBar"><span class="hint">Підказка: перемикай героїв, комбінуй навички та захист.</span><span class="hint">Автозбереження прогресу на цьому пристрої</span></footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
 const defaults=[
-{n:'Брон',r:'Воїн',hp:150,mhp:150,mp:35,mmp:35,atk:25,sk:46,cost:12,sn:'Могутній удар',e:'⚔'},
-{n:'Елара',r:'Маг',hp:95,mhp:95,mp:85,mmp:85,atk:14,sk:58,cost:20,sn:'Вогняна куля',e:'✦'},
-{n:'Каель',r:'Лучник',hp:115,mhp:115,mp:50,mmp:50,atk:22,sk:42,cost:15,sn:'Потрійний постріл',e:'➶'},
-{n:'Сера',r:'Паладин',hp:140,mhp:140,mp:65,mmp:65,atk:18,sk:0,cost:18,sn:'Світле зцілення',e:'✚'}
+{n:'Брон',r:'Воїн',hp:150,mhp:150,mp:35,mmp:35,atk:25,sk:46,cost:12,sn:'Могутній удар',e:'◆'},
+{n:'Елара',r:'Маг',hp:95,mhp:95,mp:85,mmp:85,atk:14,sk:58,cost:20,sn:'Вогняна куля',e:'◇'},
+{n:'Каель',r:'Лучник',hp:115,mhp:115,mp:50,mmp:50,atk:22,sk:42,cost:15,sn:'Потрійний постріл',e:'⌁'},
+{n:'Сера',r:'Паладин',hp:140,mhp:140,mp:65,mmp:65,atk:18,sk:0,cost:18,sn:'Світле зцілення',e:'✝'}
 ];
 let heroes=defaults.map(x=>({...x})),sel=0,wave=1,enemyMax=95,ehp=95,pots=3,guard=false,done=false,xp=0,gold=0,turn=0,sound=false;
 const enemyNames=['Лісовий гоблін','Гоблін-розбійник','Орк-воєвода','Тіньовий скелет','Вартовий руїн'];
@@ -150,7 +174,7 @@ $('foeText').textContent=ehp+'/'+enemyMax+' HP';$('foeBar').style.width=100*ehp/
 $('roundLabel').textContent='ХВИЛЯ '+wave+'/5';$('gold').textContent=gold;$('levelLabel').textContent='Рівень '+(1+Math.floor(xp/100));
 $('party').innerHTML=heroes.map((v,i)=>'<button class="heroBtn '+(i===sel?'active':'')+'" data-i="'+i+'" '+(v.hp<=0?'disabled':'')+'><b>'+v.e+' '+v.n+'</b><span>'+v.r+' · '+v.hp+'/'+v.mhp+' HP</span></button>').join('');
 document.querySelectorAll('.heroBtn').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;render()});
-$('skill').textContent='✨ '+h.sn+' · '+h.cost+' MP';$('potion').textContent='🧪 Зілля ×'+pots;
+$('skill').textContent='◇ '+h.sn+' · '+h.cost+' MP';$('potion').textContent='Зілля ×'+pots;
 for(const id of ['attack','skill','defend','potion'])$(id).disabled=done||h.hp<=0;
 $('skill').disabled=$('skill').disabled||h.mp<h.cost;$('potion').disabled=$('potion').disabled||pots<=0||h.hp===h.mhp;
 }
