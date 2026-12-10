@@ -138,7 +138,7 @@ button:disabled{opacity:.38;cursor:default}
 </head>
 <body>
 <div id="app">
-<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 2.0</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
+<header class="topbar"><div class="brand">LEGENDS OF ELDORIA <span style="font-size:10px;color:#c2a77b;letter-spacing:1px">UPDATE 2.3</span></div><div class="topmeta"><span class="pill" id="roundLabel">ХВИЛЯ 1/5</span><span class="pill">Золото: <b id="gold">0</b></span><span class="pill" id="levelLabel">Рівень 1</span></div></header>
 <section class="arena" id="arena">
 <div class="skyGlow"></div><div class="farCliffs"></div><div class="waterfall"></div><div class="ruinGate"></div><div class="castle"></div><div class="pineLine"></div><div class="banner"></div><div class="ground"></div><div class="path"></div><div class="embers"></div>
 <div class="enemyTag"><b id="enemyName">Лісовий гоблін · Рівень 1</b><div class="hpTrack"><div class="hpFill" id="foeBar"></div></div><span id="foeText">90/90 HP</span></div>
@@ -154,16 +154,16 @@ button:disabled{opacity:.38;cursor:default}
 <script>
 const $=id=>document.getElementById(id);
 const defaults=[
-{n:'Брон',r:'Воїн',hp:150,mhp:150,mp:35,mmp:35,atk:25,sk:46,cost:12,sn:'Могутній удар',e:'◆'},
-{n:'Елара',r:'Маг',hp:95,mhp:95,mp:85,mmp:85,atk:14,sk:58,cost:20,sn:'Вогняна куля',e:'◇'},
-{n:'Каель',r:'Лучник',hp:115,mhp:115,mp:50,mmp:50,atk:22,sk:42,cost:15,sn:'Потрійний постріл',e:'⌁'},
-{n:'Сера',r:'Паладин',hp:140,mhp:140,mp:65,mmp:65,atk:18,sk:0,cost:18,sn:'Світле зцілення',e:'✝'}
+{n:'Дмитро',r:'Лицар',hp:155,mhp:155,mp:40,mmp:40,atk:26,sk:48,cost:14,sn:'Удар лева',e:'Д'},
+{n:'Софія',r:'Маг',hp:105,mhp:105,mp:95,mmp:95,atk:15,sk:62,cost:22,sn:'Блакитна блискавка',e:'С'},
+{n:'Аліна',r:'Лучниця',hp:120,mhp:120,mp:55,mmp:55,atk:23,sk:46,cost:16,sn:'Потрійний постріл',e:'А'},
+{n:'Ігорь',r:'Плут',hp:130,mhp:130,mp:65,mmp:65,atk:24,sk:52,cost:18,sn:'Отруйний випад',e:'І'}
 ];
 let heroes=defaults.map(x=>({...x})),sel=0,wave=1,enemyMax=95,ehp=95,pots=3,guard=false,done=false,xp=0,gold=0,turn=0,sound=false;
 const enemyNames=['Лісовий гоблін','Гоблін-розбійник','Орк-воєвода','Тіньовий скелет','Вартовий руїн'];
 function heroArt(role){
-const p={'Воїн':['#34485f','#c5a36b','#8b2935'],'Маг':['#302958','#a78be0','#62459a'],'Лучник':['#35533c','#a6b77a','#66864d'],'Паладин':['#c5cbd0','#f0cf7b','#e6e0d1']}[role];
-const w=role==='Маг'?'<path d="M89 110 L99 12" stroke="#805a37" stroke-width="6"/><circle cx="99" cy="13" r="10" fill="#8adfff" stroke="#e1faff" stroke-width="3"/>':role==='Лучник'?'<path d="M88 25 Q118 72 88 118" fill="none" stroke="#c38b4c" stroke-width="6"/><path d="M88 25 L88 118" stroke="#f0ddb4" stroke-width="2"/>':role==='Паладин'?'<path d="M88 94 L101 33" stroke="#8a6b45" stroke-width="7"/><path d="M82 24 L110 24 L110 43 L82 43Z" fill="#e0e3e6" stroke="#a78a58" stroke-width="3"/>':'<path d="M88 95 L106 13" stroke="#c8d5e2" stroke-width="6"/><path d="M98 28 L113 8 L108 39Z" fill="#f5e5ae"/>';
+const p={'Лицар':['#34485f','#c5a36b','#8b2935'],'Маг':['#302958','#a78be0','#62459a'],'Лучниця':['#35533c','#a6b77a','#66864d'],'Плут':['#34343a','#a6a0a0','#25252b']}[role]||['#34485f','#c5a36b','#8b2935'];
+const w=role==='Маг'?'<path d="M89 110 L99 12" stroke="#805a37" stroke-width="6"/><circle cx="99" cy="13" r="10" fill="#8adfff" stroke="#e1faff" stroke-width="3"/>':role==='Лучниця'?'<path d="M88 25 Q118 72 88 118" fill="none" stroke="#c38b4c" stroke-width="6"/><path d="M88 25 L88 118" stroke="#f0ddb4" stroke-width="2"/>':role==='Лицар'?'<path d="M88 94 L101 33" stroke="#8a6b45" stroke-width="7"/><path d="M82 24 L110 24 L110 43 L82 43Z" fill="#e0e3e6" stroke="#a78a58" stroke-width="3"/>':'<path d="M88 95 L106 13" stroke="#c8d5e2" stroke-width="6"/><path d="M98 28 L113 8 L108 39Z" fill="#f5e5ae"/>';
 return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="58" cy="143" rx="35" ry="5" fill="#080b10" opacity=".7"/><path d="M36 51 Q12 73 20 130 L45 137 L58 91 L76 137 L101 128 Q103 76 76 51Z" fill="'+p[2]+'" stroke="#171923" stroke-width="4"/><path d="M36 54 L59 72 L79 54 L91 108 L26 108Z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M40 62 L59 82 L75 62 L72 101 L44 101Z" fill="'+p[1]+'" stroke="#554635" stroke-width="2"/><path d="M43 25 Q59 7 76 27 L72 52 Q59 66 43 51Z" fill="#c98f69" stroke="#382b2a" stroke-width="3"/><path d="M38 32 Q34 5 61 7 Q84 8 80 35 L71 27 L45 28Z" fill="'+p[0]+'" stroke="'+p[1]+'" stroke-width="4"/><path d="M47 40 L54 40 M64 40 L71 40" stroke="#211d1d" stroke-width="3"/><path d="M31 64 L14 91 L25 100 L44 76 M81 64 L98 87 L88 98 L71 76" fill="none" stroke="#c98f69" stroke-width="11" stroke-linecap="round"/><path d="M30 108 L28 138 L49 138 L54 110 M67 110 L73 138 L96 138 L87 108" fill="#282a32" stroke="#15171d" stroke-width="4"/>'+w+'</svg>';
 }
 function goblinArt(){return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="143" rx="35" ry="5" fill="#080b10" opacity=".7"/><path d="M36 58 L23 128 L49 136 L61 91 L75 135 L99 124 L83 55Z" fill="#739746" stroke="#28351d" stroke-width="4"/><path d="M34 62 L60 78 L85 60 L92 105 L28 105Z" fill="#59452f" stroke="#322b24" stroke-width="4"/><path d="M31 32 L10 17 L37 22 L58 9 L80 20 L108 11 L87 45 Q88 71 60 72 Q31 70 31 32Z" fill="#8eb553" stroke="#304322" stroke-width="5"/><path d="M38 41 L51 42 M67 42 L80 40" stroke="#fff0a8" stroke-width="8"/><path d="M44 55 Q60 68 77 52" fill="#2a211a" stroke="#34251c" stroke-width="4"/><path d="M34 69 L13 99 L24 107 L48 81 M84 68 L107 95 L96 105 L72 80" stroke="#83a94c" stroke-width="12" stroke-linecap="round"/><path d="M33 123 L25 142 L51 142 L57 125 M69 125 L75 142 L101 142 L90 122" fill="#463a2d" stroke="#1e241b" stroke-width="4"/><path d="M94 85 L110 29" stroke="#8c7150" stroke-width="6"/><path d="M101 36 L115 22 L111 48Z" fill="#b9c0bd" stroke="#514a42" stroke-width="3"/></svg>'}
@@ -195,7 +195,7 @@ wave++;done=false;enemyMax=95+wave*28;ehp=enemyMax;heroes.forEach(h=>{h.hp=Math.
 function act(k){
 if(done)return;const h=heroes[sel];if(h.hp<=0)return;
 if(k==='a'){const crit=Math.random()<.18,dmg=crit?Math.round(h.atk*1.8):h.atk;ehp=Math.max(0,ehp-dmg);animate('heroSprite','strike');animate('foeSprite','hurt');fx('fx-hit');say(h.n+(crit?' завдає КРИТИЧНОГО удару: ':' атакує: ')+dmg+' шкоди.')}
-if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Паладин'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Світле зцілення: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
+if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Лицар'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Лицарський бойовий дух: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
 if(k==='d'){guard=true;say(h.n+' готується блокувати наступну атаку.')}
 if(k==='p'){if(!pots||h.hp===h.mhp)return;const heal=Math.min(45,h.mhp-h.hp);h.hp+=heal;pots--;fx('fx-heal');say(h.n+' відновлює '+heal+' HP.')}
 if(ehp<=0){done=true;gold+=18;xp+=35;animate('foeSprite','defeat');say('Ворог переможений! +35 XP, +18 золота.');save();render();setTimeout(nextWave,900);return}
