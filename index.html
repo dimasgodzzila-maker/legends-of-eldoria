@@ -195,7 +195,7 @@ wave++;done=false;enemyMax=95+wave*28;ehp=enemyMax;heroes.forEach(h=>{h.hp=Math.
 function act(k){
 if(done)return;const h=heroes[sel];if(h.hp<=0)return;
 if(k==='a'){const crit=Math.random()<.18,dmg=crit?Math.round(h.atk*1.8):h.atk;ehp=Math.max(0,ehp-dmg);animate('heroSprite','strike');animate('foeSprite','hurt');fx('fx-hit');say(h.n+(crit?' завдає КРИТИЧНОГО удару: ':' атакує: ')+dmg+' шкоди.')}
-if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='Лицар'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Лицарський бойовий дух: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
+if(k==='s'){if(h.mp<h.cost)return;h.mp-=h.cost;if(h.r==='__healer_unused__'){const target=heroes.reduce((a,b)=>b.hp/b.mhp<a.hp/a.mhp?b:a,heroes[0]),heal=Math.min(48,target.mhp-target.hp);target.hp+=heal;animate('heroSprite','cast');fx('fx-heal');say('Лицарський бойовий дух: '+target.n+' відновлює '+heal+' HP.')}else{const dmg=h.sk+Math.floor(wave*2);ehp=Math.max(0,ehp-dmg);animate('heroSprite','cast');animate('foeSprite','hurt');fx('fx-magic');say(h.sn+' завдає '+dmg+' магічної шкоди.')}}
 if(k==='d'){guard=true;say(h.n+' готується блокувати наступну атаку.')}
 if(k==='p'){if(!pots||h.hp===h.mhp)return;const heal=Math.min(45,h.mhp-h.hp);h.hp+=heal;pots--;fx('fx-heal');say(h.n+' відновлює '+heal+' HP.')}
 if(ehp<=0){done=true;gold+=18;xp+=35;animate('foeSprite','defeat');say('Ворог переможений! +35 XP, +18 золота.');save();render();setTimeout(nextWave,900);return}
